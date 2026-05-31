@@ -1,0 +1,53 @@
+<form [formGroup]="pacienteForm" (ngSubmit)="onSubmit()" class="paciente-form">
+    <div class="form-group">
+        <label for="nombre">Nombre del paciente:</label>
+        <input id="nombre" formControlName="nombre" class="form-control" />
+        @if (pacienteForm.get('nombre')?.invalid && pacienteForm.get('nombre')?.touched) {
+            <div class="error-message">
+                El nombre es obligatorio.
+            </div>
+        }
+    </div>
+    <div class="form-group">
+        <label for="fecha">Fecha:</label>
+        <input id="fecha" formControlName="fecha" class="form-control" />
+    </div>
+        <div class="form-group">
+        <label for="direccion">Dirección:</label>
+        <input id="direccion" formControlName="direccion" class="form-control" />
+    </div>
+      <div class="form-group">
+        <label for="telefono">Teléfono:</label>
+        <input id="telefono" formControlName="telefono" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label for="puesto">Seguro Medico:</label>
+        <input id="puesto" formControlName="puesto" class="form-control" />
+        @if (pacienteForm.get('puesto')?.invalid && pacienteForm.get('puesto')?.touched) {
+            <div class="error-message">
+                El seguro médico es obligatorio.
+            </div>
+        }
+    </div>
+
+
+    @if (errorMessage) {
+        <div class="alert alert-danger">{{ errorMessage }}</div>
+    }
+
+    @if (submitSuccess) {
+        <div class="alert alert-success">
+            ¡Paciente registrado correctamente!
+        </div>
+    }
+    
+    <button type="submit" [disabled]="loading" class="submit-button">
+        @if (loading) {
+            <span>Registrando...</span>
+        } @else {
+            <span>Registrar Paciente</span>
+        }
+    </button>
+    <!-- <button type="submit" class="submit-button">Registrar Empleado</button> -->
+</form>

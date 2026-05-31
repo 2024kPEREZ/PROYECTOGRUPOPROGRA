@@ -1,0 +1,181 @@
+<div class="pacientes-container">
+
+  <!-- BOTON HOME -->
+
+  <div class="top-actions">
+
+    <button
+      class="home-btn"
+      routerLink="/home"
+    >
+      ⬅ Volver al Home
+    </button>
+
+  </div>
+
+  <!-- TITULO -->
+
+  <h1>
+    👨‍⚕️ Gestión de Doctores
+  </h1>
+
+  <!-- FORMULARIO -->
+
+  <div class="formulario">
+
+    <h2>
+      Registrar Doctor
+    </h2>
+
+    <form (ngSubmit)="guardarDoctor()">
+
+      <input
+        type="text"
+        placeholder="Colegiado"
+        [(ngModel)]="doctor.colegiado"
+        name="colegiado"
+        required
+      />
+
+      <input
+        type="text"
+        placeholder="Nombre Doctor"
+        [(ngModel)]="doctor.nombreDoctor"
+        name="nombreDoctor"
+        required
+      />
+
+      <input
+        type="text"
+        placeholder="Especialidad"
+        [(ngModel)]="doctor.especialidad"
+        name="especialidad"
+        required
+      />
+
+      <input
+        type="date"
+        [(ngModel)]="doctor.fechaRegistro"
+        name="fechaRegistro"
+        required
+      />
+
+      <input
+        type="text"
+        placeholder="Dirección"
+        [(ngModel)]="doctor.direccion"
+        name="direccion"
+        required
+      />
+
+      <input
+        type="text"
+        placeholder="Centro Hospitalario"
+        [(ngModel)]="doctor.centroHospitalario"
+        name="centroHospitalario"
+        required
+      />
+
+      <input
+        type="text"
+        placeholder="Edad"
+        [(ngModel)]="doctor.edad"
+        name="edad"
+        required
+      />
+
+      <input
+        type="text"
+        placeholder="Observación"
+        [(ngModel)]="doctor.observacion"
+        name="observacion"
+        required
+      />
+
+      <button type="submit">
+
+        {{ modoEdicion
+          ? 'Actualizar Doctor'
+          : 'Guardar Doctor' }}
+
+      </button>
+
+    </form>
+
+  </div>
+
+  <!-- TABLA -->
+
+  <div class="tabla-container">
+
+    <h2>
+      Lista de Doctores
+    </h2>
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>Colegiado</th>
+          <th>Nombre</th>
+          <th>Especialidad</th>
+          <th>Fecha</th>
+          <th>Dirección</th>
+          <th>Hospital</th>
+          <th>Edad</th>
+          <th>Observación</th>
+          <th>Acciones</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let doctor of doctores">
+
+          <td>{{ doctor.colegiado }}</td>
+
+          <td>{{ doctor.nombreDoctor }}</td>
+
+          <td>{{ doctor.especialidad }}</td>
+
+          <td>{{ doctor.fechaRegistro }}</td>
+
+          <td>{{ doctor.direccion }}</td>
+
+          <td>{{ doctor.centroHospitalario }}</td>
+
+          <td>{{ doctor.edad }}</td>
+
+          <td>{{ doctor.observacion }}</td>
+
+          <td>
+
+            <button
+              class="editar"
+              (click)="editarDoctor(doctor)"
+            >
+              Editar
+            </button>
+
+            <button
+              class="eliminar"
+              (click)="eliminarDoctor(doctor.idDoctor!)"
+            >
+              Eliminar
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

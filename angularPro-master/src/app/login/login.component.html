@@ -1,0 +1,89 @@
+<!-- <div class="login-container">
+
+  <div class="login-card">
+    
+    <h1>🏥 Hospital La Bendición</h1>
+
+    <h2>Iniciar Sesión</h2>
+
+    <form (ngSubmit)="login()">
+
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        placeholder="Correo electrónico"
+        required
+      />
+
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        placeholder="Contraseña"
+        required
+      />
+
+      <button type="submit">
+        Ingresar
+      </button>
+
+    </form>
+
+    <p>
+      ¿No tienes cuenta?
+    </p>
+
+    <a routerLink="/register">
+      Registrarse
+    </a>
+
+  </div>
+
+</div> -->
+<div class="login-container">
+  <div class="background-overlay"></div>
+
+  <div class="login-card">
+    
+    <div class="panda-container">
+      <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Animals/Panda.png" alt="Panda" class="panda-img">
+    </div>
+
+    <div class="header-umg">
+      <h1>🏥 Hospital La Bendición</h1>
+    </div>
+
+    <h2>Iniciar Sesión</h2>
+
+    <form (ngSubmit)="login()">
+      <div class="input-group">
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="Correo electrónico"
+          required
+        />
+      </div>
+
+      <div class="input-group">
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Contraseña"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn-login">
+        Ingresar
+      </button>
+    </form>
+
+    <div class="footer-links">
+      <p>¿No tienes cuenta? <a routerLink="/register">Registrarse</a></p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,88 @@
+<div class="layout">
+
+  <!-- SIDEBAR -->
+
+  <aside class="sidebar">
+
+    <div class="logo">
+      🏥 Hospital
+    </div>
+
+    <ul>
+
+      <li *ngIf="role === 'ADMIN'" routerLink="/usuarios">
+
+        👥 Usuarios
+
+      </li>
+
+      <li *ngIf="role === 'ADMIN' || role === 'DOCTOR'" routerLink="/doctores">
+        👨‍⚕️ Doctores
+
+      </li>
+
+      <li *ngIf="role === 'ADMIN' || role === 'DOCTOR'" routerLink="/pacientes">
+        🧑 Pacientes
+
+      </li>
+
+      <li routerLink="/citas">
+        📅 Citas
+      </li>
+
+    </ul>
+
+    <button class="logout-btn" (click)="logout()">
+      Cerrar Sesión
+    </button>
+
+  </aside>
+
+  <!-- CONTENIDO -->
+
+  <main class="content">
+
+    <div class="topbar">
+
+      <h1>
+        Bienvenido {{ nombre }}
+      </h1>
+
+      <span class="role-badge">
+        {{ role }}
+      </span>
+
+    </div>
+
+    <!-- STATS -->
+
+    <div class="stats">
+
+      <!-- PACIENTES -->
+      <div class="stat-card">
+
+        <h2>{{ totalPacientes }}</h2>
+
+        <p>Pacientes</p>
+
+      </div>
+
+      <!-- DOCTORES -->
+      <div class="stat-card">
+
+        <h2>{{ totalDoctores }}</h2>
+
+        <p>Doctores</p>
+
+      </div>
+
+      <!-- CITAS -->
+      <div class="stat-card">
+
+        <h2>{{ totalCitas }}</h2>
+
+        <p>Citas</p>
+
+      </div>
+
+    </div>

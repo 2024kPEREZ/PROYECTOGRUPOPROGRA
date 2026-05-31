@@ -1,0 +1,105 @@
+<div class="pacientes-container">
+
+  <div class="top-actions">
+
+    <button class="home-btn" routerLink="/home">
+
+      ⬅ Volver al menu princial
+
+    </button>
+
+  </div>
+
+  <h1>
+    🏥 Gestión de Pacientes
+  </h1>
+
+  <!-- FORMULARIO -->
+
+  <div class="formulario">
+
+    <h2>Registrar Paciente</h2>
+
+    <form (ngSubmit)="guardarPaciente()">
+
+      <input type="text" placeholder="Nombre" [(ngModel)]="paciente.nombre" name="nombre" required />
+
+      <input type="date" [(ngModel)]="paciente.fechaNacimiento" name="fechaNacimiento" required />
+
+      <input type="text" placeholder="Dirección" [(ngModel)]="paciente.direccion" name="direccion" required />
+
+      <input type="text" placeholder="Teléfono" [(ngModel)]="paciente.telefono" name="telefono" required />
+
+      <input type="text" placeholder="Seguro Médico" [(ngModel)]="paciente.seguroMedico" name="seguroMedico" required />
+
+      <input type="email" placeholder="Correo" [(ngModel)]="paciente.email" name="email">
+
+      <button type="submit">
+
+        {{ modoEdicion
+        ? 'Actualizar Paciente'
+        : 'Guardar Paciente' }}
+
+      </button>
+
+    </form>
+
+  </div>
+
+  <!-- TABLA -->
+
+  <div class="tabla-container">
+
+    <h2>Lista de Pacientes</h2>
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>Nombre</th>
+          <th>Fecha Nacimiento</th>
+          <th>Dirección</th>
+          <th>Teléfono</th>
+          <th>Seguro Médico</th>
+          <th>Acciones</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let paciente of pacientes">
+
+          <td>{{ paciente.nombre }}</td>
+
+          <td>{{ paciente.fechaNacimiento }}</td>
+
+          <td>{{ paciente.direccion }}</td>
+
+          <td>{{ paciente.telefono }}</td>
+
+          <td>{{ paciente.seguroMedico }}</td>
+
+          <td>
+
+            <button class="eliminar" (click)="eliminarPaciente(paciente.idPaciente!)">
+              Eliminar
+            </button>
+            <button class="editar" (click)="editarPaciente(paciente)">
+              Editar
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
